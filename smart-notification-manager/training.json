@@ -1,0 +1,122 @@
+[
+  {
+    "category": "Academic",
+    "text": "assignment due in college"
+  },
+  {
+    "category": "Academic",
+    "text": "exam timetable released"
+  },
+  {
+    "category": "Academic",
+    "text": "lecture starts in classroom"
+  },
+  {
+    "category": "Academic",
+    "text": "submit homework for class"
+  },
+  {
+    "category": "Academic",
+    "text": "semester result announced"
+  },
+  {
+    "category": "Academic",
+    "text": "professor shared study notes"
+  },
+  {
+    "category": "Work",
+    "text": "client meeting scheduled"
+  },
+  {
+    "category": "Work",
+    "text": "office project update"
+  },
+  {
+    "category": "Work",
+    "text": "team report is ready"
+  },
+  {
+    "category": "Work",
+    "text": "job interview invitation"
+  },
+  {
+    "category": "Work",
+    "text": "manager requested work report"
+  },
+  {
+    "category": "Work",
+    "text": "work meeting at office"
+  },
+  {
+    "category": "Finance",
+    "text": "bank payment received"
+  },
+  {
+    "category": "Finance",
+    "text": "invoice is overdue"
+  },
+  {
+    "category": "Finance",
+    "text": "transaction successful"
+  },
+  {
+    "category": "Finance",
+    "text": "credit card bill due"
+  },
+  {
+    "category": "Finance",
+    "text": "salary deposited in account"
+  },
+  {
+    "category": "Finance",
+    "text": "payment receipt available"
+  },
+  {
+    "category": "Personal",
+    "text": "family dinner tonight"
+  },
+  {
+    "category": "Personal",
+    "text": "friend birthday party"
+  },
+  {
+    "category": "Personal",
+    "text": "personal appointment"
+  },
+  {
+    "category": "Personal",
+    "text": "sister sent a message"
+  },
+  {
+    "category": "Personal",
+    "text": "meet friends at dinner"
+  },
+  {
+    "category": "Personal",
+    "text": "family gathering invitation"
+  },
+  {
+    "category": "Promotion",
+    "text": "discount sale today"
+  },
+  {
+    "category": "Promotion",
+    "text": "coupon offer available"
+  },
+  {
+    "category": "Promotion",
+    "text": "special shopping deal"
+  },
+  {
+    "category": "Promotion",
+    "text": "limited discount on shoes"
+  },
+  {
+    "category": "Promotion",
+    "text": "buy now promotion"
+  },
+  {
+    "category": "Promotion",
+    "text": "new sale offers"
+  }
+]
