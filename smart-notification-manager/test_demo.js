@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
-const html = fs.readFileSync('smart-notification-manager/demo.html', 'utf8');
+const html = fs.readFileSync('demo.html', 'utf8');
 const dataStart = html.indexOf('const training=');
 const modelStart = html.indexOf('\nfunction classifyLocal(', dataStart);
 const modelEnd = html.indexOf('\n\nconst $=', modelStart);
