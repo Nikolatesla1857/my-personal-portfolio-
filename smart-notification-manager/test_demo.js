@@ -1,0 +1,30 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+const html = fs.readFileSync('smart-notification-manager/demo.html', 'utf8');
+const dataStart = html.indexOf('const training=');
+const modelStart = html.indexOf('\nfunction classifyLocal(', dataStart);
+const modelEnd = html.indexOf('\n\nconst $=', modelStart);
+assert.ok(dataStart >= 0 && modelStart > dataStart && modelEnd > modelStart, 'offline model source must exist');
+const trainingSource = html.slice(dataStart, modelStart);
+const modelSource = html.slice(modelStart, modelEnd);
+const classifyLocal = new Function(trainingSource + modelSource + '; return classifyLocal;')();
+
+const cases = [
+  ['assignment due in college', 'Academic'],
+  ['client meeting scheduled', 'Work'],
+  ['bank invoice payment', 'Finance'],
+  ['family birthday dinner', 'Personal'],
+  ['discount coupon sale', 'Promotion'],
+  ['qzxwvv unknown tokens', 'Other'],
+];
+for (const [message, expected] of cases) {
+  assert.equal(classifyLocal(message).category, expected, message);
+}
+assert.equal(classifyLocal('URGENT submit assignment today').priority, 'High');
+assert.equal(classifyLocal('meeting tomorrow').priority, 'Medium');
+assert.equal(classifyLocal('hello there').priority, 'Low');
+assert.ok(classifyLocal('A'.repeat(300)).summary.length <= 163);
+assert.ok(!html.includes("fetch('/api"), 'standalone demo must not require the Python API');
+assert.ok(html.includes('function validateBackup'), 'backup import validation must be present');
+console.log('Offline demo smoke tests passed: 10 checks.');
