@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Notification Manager</title>
+<style>body{font:16px system-ui;background:#101827;color:#e5e7eb;margin:0}main{max-width:850px;margin:auto;padding:24px}h1{color:#93c5fd}textarea,input,button,select{font:inherit;padding:10px;border-radius:8px;border:1px solid #64748b}textarea,input,select{background:#1e293b;color:white;box-sizing:border-box}textarea{width:100%;min-height:100px}button{background:#2563eb;color:white;cursor:pointer}article{background:#1e293b;padding:16px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}small{color:#cbd5e1}section{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}label{display:block;margin:12px 0}.high{color:#fca5a5}.medium{color:#fde68a}.low{color:#86efac}</style>
+<main><h1>AI Smart Notification Manager</h1><p>Classify messages and prioritize what needs attention. Explainable, local NLP baseline.</p>
+<form id="form"><label for="msg">Notification text</label><textarea id="msg" required maxlength="2000" placeholder="Example: Assignment submission deadline tomorrow"></textarea><section><button>Add notification</button><button type="button" id="sample">Load examples</button><button type="button" id="clear">Clear all</button></section></form>
+<h2>Inbox</h2><p id="stats"></p><select id="filter" aria-label="Filter by priority"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><div id="inbox"></div></main>
+<script>
+const rules={Academic:['assignment','exam','lecture','class','submission','college','deadline'],Work:['meeting','project','client','office','report','interview'],Finance:['payment','invoice','bank','transaction','bill'],Personal:['family','friend','birthday','party','dinner'],Promotion:['sale','discount','offer','coupon','deal']};
+const urgent=['urgent','asap','overdue','immediately','emergency','today','deadline'];
+const moderate=['tomorrow','reminder','soon','meeting','exam'];
+function classify(text){const words=text.toLowerCase().match(/[a-z]+/g)||[];const hits=Object.entries(rules).map(([category,keys])=>({category,hits:keys.filter(k=>words.includes(k))})).sort((a,b)=>b.hits.length-a.hits.length);const best=hits[0];const u=urgent.filter(k=>words.includes(k)),m=moderate.filter(k=>words.includes(k));return {category:best.hits.length?best.category:'Other',priority:u.length?'High':m.length?'Medium':'Low',reason:[...new Set([...best.hits,...u,...m])].join(', ')||'No matching keywords'};}
+let items=[];try{items=JSON.parse(localStorage.getItem('snm-v1')||'[]');if(!Array.isArray(items))items=[]}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('snm-v1',JSON.stringify(items))}catch(e){}}
+function add(text){items.unshift({text,...classify(text)});save();render()}
+function render(){const root=$('inbox');root.replaceChildren();$('stats').textContent=items.length+' total · '+items.filter(x=>x.priority==='High').length+' high priority';const f=$('filter').value;items.forEach((x,i)=>{if(f!=='all'&&x.priority!==f)return;const a=document.createElement('article'),h=document.createElement('strong'),p=document.createElement('p'),s=document.createElement('small'),b=document.createElement('button');h.textContent=x.category+' · '+x.priority;h.className=x.priority.toLowerCase();p.textContent=x.text;s.textContent='Matched: '+x.reason;b.textContent='Remove';b.onclick=()=>{items.splice(i,1);save();render()};a.append(h,p,s,document.createElement('br'),b);root.append(a)});if(!root.children.length)root.textContent='No notifications to show.'}
+$('form').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){add(t);$('msg').value=''}};
+$('filter').onchange=render;
+$('sample').onclick=()=>['Urgent: assignment deadline today','Meeting reminder tomorrow','Discount offer on books','Family dinner this evening','Invoice payment overdue'].forEach(add);
+$('clear').onclick=()=>{if(confirm('Clear all notifications?')){items=[];save();render()}};render();
+</script></html>
