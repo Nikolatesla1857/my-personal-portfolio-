@@ -22,15 +22,17 @@ jobs:
       - name: Evaluate category model
         working-directory: smart-notification-manager
         run: python evaluate.py
-      - name: Check standalone demo JavaScript syntax
+      - name: Check both app JavaScript bundles
         run: |
           python - <<'PY'
           from pathlib import Path
-          html = Path('smart-notification-manager/demo.html').read_text()
-          script = html.split('<script>', 1)[1].split('</script>', 1)[0]
-          Path('/tmp/notification-demo.js').write_text(script)
+          for name in ('app.html', 'demo.html'):
+              html = Path('smart-notification-manager', name).read_text()
+              script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+              Path(f'/tmp/{name}.js').write_text(script)
           PY
-          node --check /tmp/notification-demo.js
+          node --check /tmp/app.html.js
+          node --check /tmp/demo.html.js
       - name: Test offline demo classifier and backup guards
         working-directory: smart-notification-manager
         run: node test_demo.js
