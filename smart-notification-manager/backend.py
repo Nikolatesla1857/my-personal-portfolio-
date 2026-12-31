@@ -2,7 +2,8 @@
 from collections import Counter
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from pathlib import Path
-import json, re, math, random
+import json, re, math
+from summary import summarize
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "training.json").read_text(encoding="utf-8"))
@@ -40,7 +41,7 @@ def classify(text):
     words = set(tokens(text))
     high = sorted(words & {"urgent", "asap", "overdue", "emergency", "today", "deadline"})
     medium = sorted(words & {"tomorrow", "reminder", "soon", "meeting", "exam"})
-    return {"category": model.predict(text), "priority": "High" if high else "Medium" if medium else "Low",
+    return {"summary": summarize(text), "category": model.predict(text), "priority": "High" if high else "Medium" if medium else "Low",
             "reason": "Priority keywords: " + ", ".join(high or medium) if high or medium else "No urgency keyword",
             "method": "Multinomial Naive Bayes + priority rules"}
 
