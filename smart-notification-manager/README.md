@@ -24,8 +24,9 @@ Open http://127.0.0.1:8000/app.html. This version trains from training.json at s
 ```sh
 python -m unittest discover -v
 python evaluate.py
+node test_demo.js
 ```
-GitHub Actions runs the Python tests and small held-out evaluation on pushes to the project branch. The evaluation set is illustrative, not a reliable real-world accuracy estimate. The standalone browser implementation receives a JavaScript syntax check in CI; manually test import/export and inbox interactions in a browser before presenting.
+GitHub Actions runs the Python tests and small held-out evaluation on pushes to the project branch. The evaluation set is illustrative, not a reliable real-world accuracy estimate. CI runs Python unit tests, a held-out evaluation, a JavaScript syntax check and offline classifier smoke tests. Manually test browser import/export and inbox interactions before presenting.
 
 ## Suggested 3-minute demonstration
 1. Open demo.html and load demo examples.
