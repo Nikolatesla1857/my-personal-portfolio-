@@ -1,0 +1,24 @@
+name: Notification manager tests
+on:
+  push:
+    branches: [smart-notification-manager]
+    paths:
+      - 'smart-notification-manager/**'
+      - '.github/workflows/notification-manager-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run unit tests
+        working-directory: smart-notification-manager
+        run: python -m unittest discover -v
+      - name: Evaluate category model
+        working-directory: smart-notification-manager
+        run: python evaluate.py
