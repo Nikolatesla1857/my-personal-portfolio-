@@ -118,5 +118,85 @@
   {
     "category": "Promotion",
     "text": "new sale offers"
+  },
+  {
+    "category": "Academic",
+    "text": "lab practical submission"
+  },
+  {
+    "category": "Academic",
+    "text": "university registration deadline"
+  },
+  {
+    "category": "Academic",
+    "text": "faculty announced quiz"
+  },
+  {
+    "category": "Academic",
+    "text": "library book return reminder"
+  },
+  {
+    "category": "Work",
+    "text": "recruiter sent offer letter"
+  },
+  {
+    "category": "Work",
+    "text": "sprint planning with colleagues"
+  },
+  {
+    "category": "Work",
+    "text": "office attendance required"
+  },
+  {
+    "category": "Work",
+    "text": "project deadline from manager"
+  },
+  {
+    "category": "Finance",
+    "text": "electricity bill payment due"
+  },
+  {
+    "category": "Finance",
+    "text": "refund credited to account"
+  },
+  {
+    "category": "Finance",
+    "text": "bank statement available"
+  },
+  {
+    "category": "Finance",
+    "text": "rent payment reminder"
+  },
+  {
+    "category": "Personal",
+    "text": "cousin invited me to wedding"
+  },
+  {
+    "category": "Personal",
+    "text": "doctor appointment reminder"
+  },
+  {
+    "category": "Personal",
+    "text": "friends planned weekend picnic"
+  },
+  {
+    "category": "Personal",
+    "text": "mother sent a message"
+  },
+  {
+    "category": "Promotion",
+    "text": "flash sale on clothing"
+  },
+  {
+    "category": "Promotion",
+    "text": "exclusive coupon code"
+  },
+  {
+    "category": "Promotion",
+    "text": "limited time shopping offer"
+  },
+  {
+    "category": "Promotion",
+    "text": "clearance discount available"
   }
 ]
