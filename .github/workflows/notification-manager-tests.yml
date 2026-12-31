@@ -31,3 +31,6 @@ jobs:
           Path('/tmp/notification-demo.js').write_text(script)
           PY
           node --check /tmp/notification-demo.js
+      - name: Test offline demo classifier and backup guards
+        working-directory: smart-notification-manager
+        run: node test_demo.js
