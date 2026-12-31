@@ -18,14 +18,14 @@ Open http://127.0.0.1:8000/app.html. This version trains from training.json at s
 - Extractive summaries, searchable inbox, category and priority filters.
 - Read/unread status, priority sorting, unread digest and today-only digest filter.
 - Category analytics and browser-local persistence.
-- Demo examples and manual removal.
+- Read/unread bulk action, import/export JSON backup (up to 1 MB), and manual removal.
 
 ## Testing
 ```sh
 python -m unittest discover -v
 python evaluate.py
 ```
-GitHub Actions runs the Python tests and small held-out evaluation on pushes to the project branch. The evaluation set is illustrative, not a reliable real-world accuracy estimate. The standalone browser implementation needs separate manual testing.
+GitHub Actions runs the Python tests and small held-out evaluation on pushes to the project branch. The evaluation set is illustrative, not a reliable real-world accuracy estimate. The standalone browser implementation receives a JavaScript syntax check in CI; manually test import/export and inbox interactions in a browser before presenting.
 
 ## Suggested 3-minute demonstration
 1. Open demo.html and load demo examples.
@@ -33,7 +33,8 @@ GitHub Actions runs the Python tests and small held-out evaluation on pushes to 
 3. Inspect the priority reason and full message.
 4. Filter unread items, mark one read and show the digest updating.
 5. Show category analytics and search.
-6. Explain the model, rules and limitations.
+6. Export a JSON backup, then import it to demonstrate portability.
+7. Explain the model, rules and limitations.
 
 ## Architecture
 Manual input → tokenization → Naive Bayes category + keyword priority → extractive preview → local inbox and analytics.
