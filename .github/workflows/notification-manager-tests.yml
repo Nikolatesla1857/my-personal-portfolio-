@@ -22,3 +22,12 @@ jobs:
       - name: Evaluate category model
         working-directory: smart-notification-manager
         run: python evaluate.py
+      - name: Check standalone demo JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path('smart-notification-manager/demo.html').read_text()
+          script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/notification-demo.js').write_text(script)
+          PY
+          node --check /tmp/notification-demo.js
