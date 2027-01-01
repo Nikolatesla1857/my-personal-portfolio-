@@ -44,6 +44,7 @@ const assert = require('node:assert/strict');
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify({ version: 1, items: importRows }))
     });
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Backup imported successfully.');
     assert.match(await page.locator('#stats').innerText(), /1 total \| 1 unread \| 0 high/);
     assert.match(await page.locator('article').innerText(), /Imported: team stand-up tomorrow/);
 
