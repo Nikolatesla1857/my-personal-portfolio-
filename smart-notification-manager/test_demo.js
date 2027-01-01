@@ -28,7 +28,7 @@ assert.ok(classifyLocal('A'.repeat(300)).summary.length <= 163);
 assert.ok(!html.includes("fetch('/api"), 'standalone demo must not require the Python API');
 assert.ok(html.includes('function validateBackup'), 'backup import validation must be present');
 const validatorStart = html.indexOf('function validateBackup(');
-const validatorEnd = html.indexOf("\n$('undoRemove')", validatorStart);
+const validatorEnd = html.indexOf("\n\n$('exportDigest')", validatorStart);
 assert.ok(validatorStart >= 0 && validatorEnd > validatorStart, 'backup validator must exist');
 const validateBackup = new Function(html.slice(validatorStart, validatorEnd) + '; return validateBackup;')();
 const imported = validateBackup([{text:'  sample message  ',category:'Bogus',priority:'Urgent',read:1}]);
