@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts', { recursive: true });
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -9,6 +11,11 @@ const assert = require('node:assert/strict');
   page.on('dialog', dialog => dialog.accept());
   try {
     await page.goto('http://127.0.0.1:8000/demo.html', { waitUntil: 'networkidle' });
+    const presentationPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await presentationPage.goto('http://127.0.0.1:8000/demo.html', { waitUntil: 'networkidle' });
+    await presentationPage.getByRole('button', { name: 'Load demo examples' }).click();
+    await presentationPage.screenshot({ path: 'artifacts/desktop-demo.png', fullPage: true });
+    await presentationPage.close();
     assert.match(await page.title(), /Smart Notification/i);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('#stats').innerText(), '0 total | 0 unread | 0 high priority');
@@ -21,6 +28,7 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('article').innerText(), /Academic/);
 
     await page.locator('article select').selectOption('Low');
+    await page.screenshot({ path: 'artifacts/mobile-inbox.png', fullPage: true });
     assert.match(await page.locator('#stats').innerText(), /0 high priority/);
     await page.getByRole('button', { name: 'Mark read' }).click();
     assert.match(await page.locator('#stats').innerText(), /0 unread/);
