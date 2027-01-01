@@ -75,3 +75,9 @@ The model evaluation is intentionally small and illustrative. Report the actual 
 ## Privacy and limitations
 
 The standalone demo stores messages in local browser storage. That storage is not encrypted. The Python server is intended for localhost demonstrations. There is no login, cloud sync, push notification service, phone notification access, or production-grade security. Use fictional sample messages only.
+
+## Verification record (2027-01-01)
+
+- [Automated test run 45](https://github.com/Nikolatesla1857/my-personal-portfolio-/actions/runs/53069292824) completed successfully at commit `55759bb687a89eef965c10ef6c5a2bc308a0668e`.
+- [Pages deployment attempt](https://github.com/Nikolatesla1857/my-personal-portfolio-/actions/runs/53069155956) failed at the Pages configuration step with a 404. Enable Pages with GitHub Actions as the source, then rerun the deployment workflow. No public URL has been verified yet.
+- Recheck the latest workflow after any changes. Test the published site in a browser before submission.
