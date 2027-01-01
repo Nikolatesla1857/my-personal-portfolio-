@@ -46,7 +46,7 @@ $('exportDigest').onclick=()=>{
  const rank={High:0,Medium:1,Low:2};
  const rows=items.filter(x=>!x.read&&(!$('todayOnly').checked||(x.createdAt&&new Date(x.createdAt).toDateString()===new Date().toDateString()))).sort((a,b)=>(rank[a.priority]??3)-(rank[b.priority]??3));
  if(!rows.length){$('status').textContent='No unread notifications to export.';return}
- const content=['Smart Notification Manager — unread digest',new Date().toLocaleString(),...rows.map((x,i)=>(i+1)+'. ['+x.priority+' / '+x.category+'] '+(x.summary||x.text))].join('\\n');
+ const content=['Smart Notification Manager — unread digest',new Date().toLocaleString(),...rows.map((x,i)=>(i+1)+'. ['+x.priority+' / '+x.category+'] '+(x.summary||x.text))].join('\n');
  const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
  a.href=url;a.download='notification-digest.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
  $('status').textContent='Digest export requested.';
