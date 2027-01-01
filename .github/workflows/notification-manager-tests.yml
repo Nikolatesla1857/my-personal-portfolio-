@@ -36,3 +36,13 @@ jobs:
       - name: Test offline demo classifier and backup guards
         working-directory: smart-notification-manager
         run: node test_demo.js
+      - name: Package capstone handoff
+        run: |
+          mkdir -p capstone-package
+          cp smart-notification-manager/{demo.html,app.html,backend.py,summary.py,training.json,evaluate.py,test_project.py,test_demo.js,README.md,PRESENTATION.md,SUBMISSION.md,ML-SETUP.md} capstone-package/
+      - name: Upload capstone package
+        uses: actions/upload-artifact@v4
+        with:
+          name: notification-manager-capstone
+          path: capstone-package/
+          retention-days: 30
