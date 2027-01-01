@@ -38,9 +38,10 @@ If the `py` command is unavailable, try `python backend.py`. Open http://127.0.0
 python -m unittest discover -v
 python evaluate.py
 node test_demo.js
+node test_inbox.js
 ```
 
-GitHub Actions runs Python unit tests, the held-out evaluation, JavaScript syntax validation and offline-demo smoke tests. The small evaluation set classified 10/10 examples correctly in the recorded CI run; this is an illustrative sample, not a reliable real-world accuracy estimate. Node.js is needed for the standalone demo smoke-test command. Manually test browser import/export and inbox interactions before presenting.
+GitHub Actions runs Python unit tests, the held-out evaluation, JavaScript syntax validation and offline-demo smoke tests. The small evaluation set classified 10/10 examples correctly in the recorded CI run; this is an illustrative sample, not a reliable real-world accuracy estimate. Node.js is needed for the standalone demo smoke tests. The inbox integration smoke test uses a lightweight simulated DOM to check adding, priority overrides, read status, removal, undo and persistence; it does not replace real-browser testing. Manually test browser import/export and inbox interactions before presenting.
 
 ## Suggested 3-minute demonstration
 
