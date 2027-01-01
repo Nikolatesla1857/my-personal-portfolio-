@@ -39,10 +39,22 @@ jobs:
       - name: Test offline inbox interactions
         working-directory: smart-notification-manager
         run: node test_inbox.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start standalone demo server
+        run: python -m http.server 8000 --directory smart-notification-manager > /tmp/snm-http.log 2>&1 &
+      - name: Run real Chromium browser tests
+        working-directory: smart-notification-manager
+        run: node browser_test.js
       - name: Package capstone handoff
         run: |
           mkdir -p capstone-package
-          cp smart-notification-manager/{demo.html,app.html,backend.py,summary.py,training.json,evaluate.py,test_project.py,test_demo.js,test_inbox.js,README.md,PRESENTATION.md,SUBMISSION.md,ML-SETUP.md} capstone-package/
+          cp smart-notification-manager/{demo.html,app.html,backend.py,summary.py,training.json,evaluate.py,test_project.py,test_demo.js,test_inbox.js,browser_test.js,README.md,PRESENTATION.md,SUBMISSION.md,ML-SETUP.md} capstone-package/
       - name: Upload capstone package
         uses: actions/upload-artifact@v4
         with:
